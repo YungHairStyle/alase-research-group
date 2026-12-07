@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home | Alase Research Group</title><style>:root{--navy:#172638;--ink:#152333;--paper:#fafaf8;--line:#ced5db;--accent:#366380;--muted:#526477;font:100%/1.55 "Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure{margin:0}
+body{min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-underline-offset:5px}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #82adce;outline-offset:5px}
+.wrap{width:min(88%,1240px);margin-inline:auto}
+header,footer{background:var(--navy);color:white}
+header{position:sticky;top:0;z-index:5}
+.bar,nav,.identity,.footer,.title,.slot{display:flex;align-items:center}
+.bar,.footer,.title{justify-content:space-between;gap:20px}
+.bar{min-height:78px}
+.identity{gap:13px;font-weight:600;text-decoration:none;font-size:1.05rem;letter-spacing:-.025em}
+.logo{display:grid;place-items:center;width:43px;height:43px;border:1px dashed #9cb5c9;border-radius:50%;font:500 .72rem Arial;letter-spacing:.03em;color:#d6e3ec}
+nav{gap:clamp(16px,2.2vw,35px);margin-left:auto}
+nav a{position:relative;text-decoration:none;font-size:.94rem;color:#d3dce5;white-space:nowrap;padding:10px 0}
+nav a:hover,nav a[aria-current]{color:white}
+nav a[aria-current]::after,nav a:hover::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:#b8d9ec}
+button{display:none;background:none;border:1px solid #9cabb8;color:white;padding:8px 14px;border-radius:5px;font:inherit}
+main{flex:1;padding:clamp(36px,4.6vw,72px) 0 76px}
+h1,h2,h3,.topic{font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em;line-height:1.12}
+h1{font-size:clamp(2.7rem,5.3vw,5.5rem)}
+h2{font-size:clamp(2rem,3.1vw,3.15rem)}
+h3,.topic{font-size:clamp(1.45rem,2.1vw,2rem)}
+.title{align-items:end;margin-bottom:32px}
+.affiliation{color:var(--muted);text-align:right;line-height:1.45;padding-bottom:5px}
+.photo{position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;aspect-ratio:3.45;background:linear-gradient(115deg,#c8dae3,#e4ebef 48%,#ced9e5);border-radius:8px}
+.photo:before,.photo:after{content:"";position:absolute;z-index:-1;inset:-45% 60% -140% -25%;background:repeating-radial-gradient(ellipse at center,transparent 0 10px,#52779636 10.5px 11.3px,transparent 12px 16px);transform:rotate(-36deg)}
+.photo:after{inset:-95% -30% -125% 66%;transform:rotate(41deg)}
+.slot{justify-content:center;gap:12px;color:#415970;font-size:.94rem}
+.picture{width:29px;height:22px;border:1.5px solid currentColor;border-radius:4px;position:relative;overflow:hidden}
+.picture:before{content:"";position:absolute;width:16px;height:16px;bottom:-10px;left:2px;border:1.5px solid;transform:rotate(45deg)}
+.picture:after{content:"";position:absolute;right:4px;top:4px;width:5px;height:5px;border-radius:50%;background:currentColor}
+.intro{max-width:70ch;font-size:1.2rem;margin:32px auto}
+.block{margin-top:48px}
+.sectionline{display:flex;gap:28px;align-items:center;margin-bottom:25px}
+.sectionline:after{content:"";height:1px;background:var(--line);flex:1}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.work,.values div{border-top:2px solid #839cac;min-height:125px;background:#eef2f4;padding:24px}
+.work:empty:before,.values div:empty:before,.empty:before{content:"";display:block;height:45px;background:linear-gradient(#d6dfe5 0 0) 0 0/77% 8px,linear-gradient(#dce4e9 0 0) 0 22px/49% 6px;background-repeat:no-repeat}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;position:relative;padding:26px 60px 26px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:0;top:24px;width:37px;height:37px;border:1px solid #aebbc4;border-radius:50%;text-align:center;font:300 1.55rem/35px Arial}
+details[open] summary:after{content:"−";background:var(--navy);color:white}
+summary:hover .topic{color:var(--accent)}
+.summary,.role{display:block;margin-top:9px;color:var(--muted)}
+.detail{max-width:72ch;padding:0 0 28px;line-height:1.7}
+.portrait,.gallery{background:#e5ebee;aspect-ratio:4/3;border-radius:6px;margin-bottom:18px}
+.member p:not(.role){margin-top:18px}
+.gallery{margin:0}
+.gallery:nth-child(even){background:#dae4e8}
+.listrow{display:grid;grid-template-columns:100px 1fr 100px;gap:15px;padding:18px 0;border-bottom:1px solid var(--line)}
+.listrow span:last-child{text-align:right}
+.labels{font-weight:600;background:#e9eef1;padding-inline:16px}
+.empty{padding:28px 16px}
+.values{grid-template-columns:repeat(2,minmax(0,1fr))}
+.footer{padding-block:34px}
+.footer h2{font-size:1.8rem}
+.footer a{color:#e5eff7}
+[hidden]{display:none!important}
+@media(max-width:1000px){
+.bar{min-height:68px}
+button{display:block}
+nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy);padding:5px 6% 23px;box-shadow:0 10px 16px #10203019}
+nav.open{display:grid;gap:4px;justify-items:start}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+.title,.footer{flex-direction:column;align-items:start;gap:12px}
+.affiliation{text-align:left}
+.grid{grid-template-columns:1fr}
+.photo{aspect-ratio:1.65}
+.bar{gap:8px}.identity{font-size:.95rem;gap:8px}.logo{width:35px;height:35px;font-size:.64rem}
+button{font-size:.9rem;padding:6px 10px}
+.listrow{grid-template-columns:50px 1fr 48px;font-size:.9rem;gap:6px}
+.footer a{overflow-wrap:anywhere}
+.sectionline{gap:12px}
+}
+</style></head>
+<body><header><div class="bar wrap">
+<a class="identity" href="#index"><span class="logo">Logo</span>Alase Research Group</a>
+<button type="button" aria-controls="navigation" aria-expanded="false">Menu</button>
+<nav id="navigation" aria-label="Main"><a href="#index">Home</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#members">Group Members</a><a href="#values">Group Values</a><a href="#gallery">Gallery</a></nav></div></header>
+<main class="wrap"><section id="view-index" hidden><div class="title"><h1>Alase Research Group</h1><p class="affiliation">Department of Physics<br>Concordia University</p></div><div class="slot photo"><span class="picture" aria-hidden="true"></span>Group photograph</div><p class="intro"></p><section class="block"><div class="sectionline"><h2>Highlighted work</h2></div><div class="grid"><article class="work" aria-hidden="true"></article><article class="work" aria-hidden="true"></article><article class="work" aria-hidden="true"></article></div></section></section><section id="view-research" hidden><div class="title"><h1>Research</h1></div><section class="block"><div class="sectionline"><h2>Ongoing projects</h2></div><details><summary><span class="topic">Topological qubits</span><span class="summary">Encoding quantum information in topological systems.</span></summary><p class="detail">How can a qubit store information across separated parts of a physical system? This project examines how that separation affects the response of the encoded information to local disturbances.</p></details><details><summary><span class="topic">Quantum signal processing</span><span class="summary">Approximating functions of matrices with quantum circuits.</span></summary><p class="detail">For a target accuracy, how many uses of a quantum operation are needed? We compare polynomial approximations and study how their errors translate into circuit costs for problems such as solving linear systems.</p></details><details><summary><span class="topic">Differential equation solvers</span><span class="summary">Using quantum algorithms to study the evolution of dynamical systems.</span></summary><p class="detail">How can a nonlinear equation be represented by a larger linear system? We study how the choice of representation affects the accuracy and computational cost of predicting a system’s evolution.</p></details></section></section><section id="view-publications" hidden><div class="title"><h1>Publications</h1></div><div class="listrow labels"><span>Year</span><span>Title and authors</span><span>Links</span></div><div class="listrow empty" aria-hidden="true"><span></span><span></span></div><div class="listrow empty" aria-hidden="true"><span></span><span></span></div><div class="listrow empty" aria-hidden="true"><span></span><span></span></div></section><section id="view-members" hidden><div class="title"><h1>Group Members</h1></div><div class="grid"><article class="member"><div class="slot portrait"><span class="picture" aria-hidden="true"></span>Portrait</div><h3>Abhijeet Alase</h3><p class="role">Principal investigator</p><p class="bio"></p></article><article class="member"><div class="slot portrait"><span class="picture" aria-hidden="true"></span>Portrait</div><h3>Ulrich Chiapi-Ngamako</h3><p class="role">Doctoral student</p><p class="bio"></p></article><article class="member"><div class="slot portrait"><span class="picture" aria-hidden="true"></span>Portrait</div><h3>Asaad Hanna</h3><p class="role">Master’s student</p><p class="bio"></p></article><article class="member"><div class="slot portrait"><span class="picture" aria-hidden="true"></span>Portrait</div><h3>Mahaan</h3><p class="role"></p><p class="bio"></p></article></div></section><section id="view-values" hidden><div class="title"><h1>Group Values</h1></div><div class="grid values"><div aria-hidden="true"></div><div aria-hidden="true"></div><div aria-hidden="true"></div><div aria-hidden="true"></div></div></section><section id="view-gallery" hidden><div class="title"><h1>Gallery</h1></div><div class="grid"><div class="slot gallery"><span class="picture" aria-hidden="true"></span></div><div class="slot gallery"><span class="picture" aria-hidden="true"></span></div><div class="slot gallery"><span class="picture" aria-hidden="true"></span></div><div class="slot gallery"><span class="picture" aria-hidden="true"></span></div><div class="slot gallery"><span class="picture" aria-hidden="true"></span></div><div class="slot gallery"><span class="picture" aria-hidden="true"></span></div></div></section></main>
+<footer><div class="footer wrap"><h2>Contact us</h2><a href="mailto:abhijeet.alase@concordia.ca">abhijeet.alase@concordia.ca</a></div></footer>
+<script>
+const button = document.querySelector('button');
+const nav = document.querySelector('nav');
+function toggle(open) {
+  nav.classList.toggle('open', open);
+  button.setAttribute('aria-expanded', String(open));
+}
+button.onclick = () => toggle(!nav.classList.contains('open'));
+nav.onclick = () => toggle(false);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    toggle(false);
+    button.focus();
+  }
+});
+
+function showPage() {
+  const key = location.hash.slice(1);
+  const section = document.getElementById('view-' + key) || document.getElementById('view-index');
+  document.querySelectorAll('main > section').forEach(item => item.hidden = item !== section);
+  for (const link of nav.links || nav.querySelectorAll('a')) {
+    if (link.hash === '#' + section.id.slice(5)) {
+      link.setAttribute('aria-current','page');
+      document.title = link.textContent + ' | Alase Research Group';
+    } else link.removeAttribute('aria-current');
+  }
+  toggle(false);
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', showPage);
+showPage();
+</script></body></html>
