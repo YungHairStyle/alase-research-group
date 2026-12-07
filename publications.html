@@ -15,7 +15,7 @@ header{position:sticky;top:0;z-index:5}
 .bar{min-height:78px}
 .identity{gap:13px;font-weight:600;text-decoration:none;font-size:1.05rem;letter-spacing:-.025em}
 .logo{display:grid;place-items:center;width:43px;height:43px;border:1px dashed #b3c9bd;border-radius:50%;font:500 .72rem Arial;letter-spacing:.03em;color:#f5f3e9}
-nav{flex-wrap:wrap;justify-content:flex-end;gap:clamp(16px,2.2vw,35px);margin-left:auto}
+nav{flex-wrap:nowrap;justify-content:flex-end;gap:clamp(16px,2.2vw,35px);margin-left:auto}
 nav a{position:relative;text-decoration:none;font-size:.94rem;color:#f4f5ef;white-space:nowrap;padding:10px 0}
 nav a:hover,nav a[aria-current]{color:white}
 nav a[aria-current]::after,nav a:hover::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:#e8c28e}
@@ -62,15 +62,13 @@ summary:hover .topic{color:var(--accent)}
 .footer a{color:#f7f4ec}
 [hidden]{display:none!important}
 @media(max-width:1000px){
-.bar{flex-wrap:wrap;justify-content:flex-end;gap:5px;padding-block:10px}
+.bar{min-height:64px;gap:16px}
 .identity{margin-right:auto}
 nav{gap:4px clamp(12px,2.2vw,22px)}
 nav a{padding:6px 0;font-size:.9rem}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:680px){
-nav{display:grid;grid-template-columns:repeat(3,max-content);justify-items:end;column-gap:clamp(10px,4vw,24px);row-gap:2px}
-nav a{font-size:clamp(.78rem,3.6vw,.94rem)}
 .bar{width:94%}
 .title,.footer{flex-direction:column;align-items:start;gap:12px}
 .affiliation{text-align:left}
@@ -105,10 +103,55 @@ nav a{font-size:clamp(.78rem,3.6vw,.94rem)}
   .member summary{padding:6px 34px 6px 0}
   .member summary:after{width:28px;height:28px;line-height:26px;font-size:1.2rem}
 }
+
+.menu-toggle{display:none;align-items:center;gap:10px;cursor:pointer;background:transparent;border:0;color:white;font:inherit;padding:10px 3px}
+.menu-toggle:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"]:after{transform:translateY(2px) rotate(225deg)}
+.menu-toggle:focus-visible{outline:2px solid #e8c28e;outline-offset:3px}
+.identity,.logo{flex-shrink:0}
+.compact .menu-toggle{display:flex}
+.compact nav{display:none;position:absolute;right:6%;top:100%;padding:8px 22px 16px;background:var(--navy);border-radius:0 0 8px 8px;box-shadow:0 12px 24px #142e2626;max-height:calc(100dvh - 80px);overflow:auto}
+.compact .menu-toggle[aria-expanded="true"] + nav{display:grid;gap:0;justify-content:stretch}
+.compact nav a{padding:11px 0;min-width:170px}
+@media(max-width:350px){.identity{font-size:.83rem}.menu-toggle{font-size:.875rem}}
 </style></head>
 <body><header><div class="bar wrap">
 <a class="identity" href="index.html"><span class="logo">Logo</span>Alase Research Group</a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
 <nav id="navigation" aria-label="Main"><a href="index.html">Home</a><a href="research.html">Research</a><a href="publications.html" aria-current="page">Publications</a><a href="members.html">Group Members</a><a href="values.html">Group Values</a><a href="gallery.html">Gallery</a></nav></div></header>
 <main class="wrap"><div class="title"><h1>Publications</h1></div><div class="listrow labels"><span>Year</span><span>Title and authors</span><span>Links</span></div><div class="listrow empty" aria-hidden="true"><span></span><span></span></div><div class="listrow empty" aria-hidden="true"><span></span><span></span></div><div class="listrow empty" aria-hidden="true"><span></span><span></span></div></main>
 <footer><div class="footer wrap"><h2>Contact us</h2><a href="mailto:abhijeet.alase@concordia.ca">abhijeet.alase@concordia.ca</a></div></footer>
-<script></script></body></html>
+<script>
+const bar = document.querySelector('.bar');
+const menuButton = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('nav');
+function closeMenu() {
+  menuButton.setAttribute('aria-expanded','false');
+}
+function fitNavigation() {
+  bar.classList.remove('compact');
+  const required = bar.querySelector('.identity').offsetWidth + navigation.scrollWidth
+    + parseFloat(getComputedStyle(bar).columnGap);
+  const compact = required > bar.clientWidth;
+  bar.classList.toggle('compact',compact);
+  if (!compact) closeMenu();
+}
+menuButton.addEventListener('click', () => {
+  menuButton.setAttribute('aria-expanded', menuButton.getAttribute('aria-expanded') !== 'true');
+});
+document.addEventListener('click', event => {
+  if (!menuButton.contains(event.target)) closeMenu();
+});
+document.addEventListener('focusin', event => {
+  if (!bar.contains(event.target)) closeMenu();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+    closeMenu();
+    menuButton.focus();
+  }
+});
+fitNavigation();
+new ResizeObserver(fitNavigation).observe(bar);
+document.fonts.ready.then(fitNavigation);
+</script></body></html>
